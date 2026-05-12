@@ -1,0 +1,7 @@
+build/
+.cache/
+sdkconfig
+sdkconfig.old
+managed_components/
+*.pyc
+.DS_Store
