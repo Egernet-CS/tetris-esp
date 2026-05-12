@@ -24,14 +24,19 @@ the USB-C connector facing down.
 +-----------------+
 ```
 
-## Controls (two-button gesture set)
+## Controls (two-button: DAS + chord)
 
-| Button | Short tap | Long press (≥450 ms) | Double tap (≤280 ms) |
-|--------|-----------|----------------------|----------------------|
-| BOOT (GPIO 0) | Move left | Rotate CW | Hold piece |
-| IO14          | Move right | Hard drop | Soft-drop step |
+| Gesture | Action |
+|---------|--------|
+| BOOT (GPIO 0) tap | Move left |
+| BOOT held alone | Move left + auto-repeat (DAS: 200 ms initial delay, 60 ms repeat) |
+| IO14 tap | Move right |
+| IO14 held alone | Move right + auto-repeat (DAS) |
+| Both buttons tapped together (within 60 ms) | Rotate CW |
+| Both buttons held together (≥250 ms) | Hard drop |
 
-After Game Over, any hard-drop event (IO14 long press) starts a new game.
+`soft drop` and `hold piece` are intentionally not bound. After Game Over,
+a hard drop (both held) starts a new game.
 
 ## Build / flash
 
@@ -66,6 +71,6 @@ is connected over USB-C. Exit `monitor` with `Ctrl+]`.
 - **Display orientation**: `esp_lcd_panel_mirror(panel, false, false)` in
   `components/lvgl_setup/lvgl_setup.c`. Flip either axis if the image is
   rotated or mirrored.
-- **Input timing**: `DEBOUNCE_MS`, `LONG_PRESS_MS`, `DOUBLE_TAP_MS` in
-  `main/input.c`.
+- **Input timing**: `DEBOUNCE_MS`, `COMBO_WINDOW_MS`, `DAS_INITIAL_MS`,
+  `DAS_INTERVAL_MS`, `COMBO_LONG_MS` in `main/input.c`.
 - **Gameplay speed**: `tetris_gravity_ms()` lookup table in `main/tetris.c`.

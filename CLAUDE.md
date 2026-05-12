@@ -61,18 +61,27 @@ flipped again, both calls must change together.
 
 | Action | Trigger |
 |--------|---------|
-| Move left | BOOT short tap |
-| Rotate CW | BOOT long press |
-| Hold piece | BOOT double tap |
-| Move right | IO14 short tap |
-| Hard drop | IO14 long press |
-| Soft-drop step | IO14 double tap |
+| Move left | BOOT tap (or held alone — DAS auto-repeats) |
+| Move right | IO14 tap (or held alone — DAS auto-repeats) |
+| Rotate CW | Both tapped together (within 60 ms) |
+| Hard drop | Both held together (≥250 ms) |
 
-These mappings are spread across both buttons so neither hand has to
-reach across the device when held in portrait. Long press is used for
-the destructive actions (rotate / hard drop) to avoid accidental triggers
-from button bounce; double tap is reserved for less frequent actions
-(hold, soft step).
+This is the **second** input model — the original used short/long/double
+tap on each button (six gestures). That broke when spamming taps for
+quick horizontal movement registered as double-tap. The current model:
+
+- Auto-repeat (DAS) handles fast lateral movement without spam-tapping.
+- Rotate and hard drop use chord gestures (both buttons), keeping them
+  out of the way of normal left/right play.
+- `hold piece` and discrete `soft drop` were dropped — they were less
+  important than reliable lateral motion. The tetris core still supports
+  them via `TETRIS_INPUT_HOLD` and `TETRIS_INPUT_SOFT_DROP`, so they can
+  be re-bound later if needed.
+
+Combo detection adds ~60 ms input latency to single taps (we wait
+COMBO_WINDOW_MS before emitting in case the other button joins). If
+this becomes a problem, shrink `COMBO_WINDOW_MS` — but it also makes
+the rotate chord harder to hit cleanly.
 
 ## Build artifacts
 

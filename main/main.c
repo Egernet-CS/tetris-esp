@@ -21,25 +21,21 @@ static const char *TAG = "tetris";
 #define PIN_BUTTON_2   14    /* Side user button */
 
 /*
- * Control mapping (2 buttons, 6 gestures):
- *   BTN1 short tap  -> move left
- *   BTN1 long press -> rotate CW
- *   BTN1 double tap -> hold piece
- *   BTN2 short tap  -> move right
- *   BTN2 long press -> hard drop
- *   BTN2 double tap -> soft drop step
+ * Control mapping (2 buttons, DAS + combo):
+ *   BTN1 tap / hold (alone)  -> move left (+ DAS auto-repeat)
+ *   BTN2 tap / hold (alone)  -> move right (+ DAS auto-repeat)
+ *   Both tapped together     -> rotate CW
+ *   Both held together       -> hard drop
  */
 static tetris_input_t map_event(input_event_t e)
 {
     switch (e) {
-    case INPUT_BTN1_TAP:    return TETRIS_INPUT_LEFT;
-    case INPUT_BTN1_LONG:   return TETRIS_INPUT_ROTATE_CW;
-    case INPUT_BTN1_DOUBLE: return TETRIS_INPUT_HOLD;
-    case INPUT_BTN2_TAP:    return TETRIS_INPUT_RIGHT;
-    case INPUT_BTN2_LONG:   return TETRIS_INPUT_HARD_DROP;
-    case INPUT_BTN2_DOUBLE: return TETRIS_INPUT_SOFT_DROP;
+    case INPUT_LEFT:      return TETRIS_INPUT_LEFT;
+    case INPUT_RIGHT:     return TETRIS_INPUT_RIGHT;
+    case INPUT_ROTATE:    return TETRIS_INPUT_ROTATE_CW;
+    case INPUT_HARD_DROP: return TETRIS_INPUT_HARD_DROP;
     }
-    return TETRIS_INPUT_SOFT_DROP;
+    return TETRIS_INPUT_LEFT;
 }
 
 static void game_task(void *arg)
